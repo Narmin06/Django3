@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<h2>Article:</h2>
+<ul>
+    <li>{{ article.author }}</li>
+    <li>{{ article.title }}</li>
+    <li>{{ article.content }}</li>
+    <li>{{ article.created_date }}</li>
+
+</ul>
+
+<br>
+
+<h3>Comments: </h3>
+
+{% if comments %}
+    {% for comment in comments %}
+        <h4>{{ comment.body }}</h4>
+        <h5>{{ comment.created_date }}</h5>
+    {% endfor %}
+{% else %}
+    <br>
+    <h5>No comments yet</h5>
+{% endif %}
+
+{% endblock body %}
